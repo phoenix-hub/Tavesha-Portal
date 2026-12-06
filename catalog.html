@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Catalog — Tavesha Indian Couture</title>
+<meta name="description" content="Explore 80+ Indian couture pieces — Banarasi sarees, bridal lehengas, chikankari, sherwanis. Search, filter, sort, book via email." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="tag">✦ The Collection · 80+ Pieces</span>
+    <h1>Explore Our <em>Indian Craft</em></h1>
+    <p>Search, filter, sort and book your favourite piece — all via a personalised email.</p>
+    <div class="breadcrumb"><a href="./index.html">Home</a> / Catalog</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:3rem">
+  <div class="container">
+
+    <!-- Toolbar -->
+    <div class="catalog-toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input type="text" id="searchInput" placeholder="Search sarees, lehengas, Banarasi, Chikankari..." aria-label="Search products" autocomplete="off" />
+      </div>
+      <select id="sortSelect" class="sort-select" aria-label="Sort products">
+        <option value="default">Sort: Featured</option>
+        <option value="price-low">Price: Low → High</option>
+        <option value="price-high">Price: High → Low</option>
+        <option value="name">Name: A → Z</option>
+      </select>
+    </div>
+
+    <!-- Filter chips -->
+    <div class="filter-group" id="filterGroup" style="margin-bottom:1.6rem">
+      <button class="chip active" data-filter="all" type="button">All (80)</button>
+      <button class="chip" data-filter="saree" type="button">Sarees (20)</button>
+      <button class="chip" data-filter="lehenga" type="button">Lehengas (20)</button>
+      <button class="chip" data-filter="kurta" type="button">Kurta Sets (15)</button>
+      <button class="chip" data-filter="dupatta" type="button">Dupattas (10)</button>
+      <button class="chip" data-filter="sherwani" type="button">Sherwani (15)</button>
+    </div>
+
+    <div class="result-count" id="resultCount"></div>
+    <div class="grid grid-dense" id="productGrid"></div>
+
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="email-cta reveal">
+      <div class="email-cta-inner">
+        <h2>Can't Find What You're <em>Looking For?</em></h2>
+        <p>We craft bespoke pieces too. Tell us your vision via email and our couture consultants will bring it to life.</p>
+        <a href="mailto:hello@tavesha.com?subject=Bespoke%20Enquiry%20—%20Tavesha" class="email-btn">✉ hello@tavesha.com</a>
+        <p class="email-note">We respond within 24 hours · Pan-India & International shipping</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="./js/shared.js"></script>
+<script src="./js/catalog.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    try {
+      if (document.getElementById("site-header")) renderHeader("catalog.html");
+      if (document.getElementById("site-footer")) renderFooter();
+      initCommon();
+      if (document.getElementById("productGrid")) initCatalog();
+      console.log("[Tavesha] Catalog ready. compatMode:", document.compatMode);
+    } catch (err) { console.error("[Tavesha] Init error:", err); }
+  });
+</script>
+</body>
+</html>
