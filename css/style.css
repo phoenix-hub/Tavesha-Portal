@@ -9,6 +9,8 @@
   --radius:18px;
   --font-display:"Cormorant Garamond",serif;
   --font-body:"Jost",sans-serif;
+  --wa:#25D366;             /* WhatsApp green */
+  --wa-dark:#1ebe5b;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -171,22 +173,23 @@ header.scrolled{background:rgba(4,20,13,.95)}
 .feature h4{font-family:var(--font-display);font-size:1.2rem;color:var(--ivory);margin-bottom:.4rem}
 .feature p{font-size:.85rem;color:var(--text-muted);font-weight:300}
 
-/* ============ CTA ============ */
-.email-cta{text-align:center;position:relative;background:linear-gradient(160deg,var(--green-800),var(--green-950));
+/* ============ CTA (WhatsApp themed) ============ */
+.whatsapp-cta{text-align:center;position:relative;background:linear-gradient(160deg,var(--green-800),var(--green-950));
   border:1px solid var(--border-gold);border-radius:26px;padding:4.5rem 1.6rem;overflow:hidden}
-.email-cta::before{content:"";position:absolute;inset:0;opacity:.14;
+.whatsapp-cta::before{content:"";position:absolute;inset:0;opacity:.14;
   background-image:radial-gradient(circle at 20% 20%,var(--gold-400) 0 1px,transparent 1.5px),
   radial-gradient(circle at 80% 80%,var(--gold-400) 0 1px,transparent 1.5px);background-size:60px 60px}
-.email-cta-inner{position:relative;z-index:2;max-width:640px;margin-inline:auto}
-.email-cta h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);color:var(--ivory);margin-bottom:1rem;line-height:1.1}
-.email-cta h2 em{font-style:italic;color:var(--gold-300)}
-.email-cta p{color:var(--text-muted);font-weight:300;margin-bottom:2.2rem}
-.email-btn{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 2.4rem;border-radius:50px;
-  background:linear-gradient(135deg,var(--gold-300),var(--gold-500));color:var(--green-950);
+.whatsapp-cta-inner{position:relative;z-index:2;max-width:640px;margin-inline:auto}
+.whatsapp-cta h2{font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);color:var(--ivory);margin-bottom:1rem;line-height:1.1}
+.whatsapp-cta h2 em{font-style:italic;color:var(--gold-300)}
+.whatsapp-cta p{color:var(--text-muted);font-weight:300;margin-bottom:2.2rem}
+.whatsapp-btn{display:inline-flex;align-items:center;gap:.7rem;padding:1.05rem 2.4rem;border-radius:50px;
+  background:linear-gradient(135deg,var(--wa),var(--wa-dark));color:#fff;
   font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
-  box-shadow:var(--shadow-gold);transition:.35s}
-.email-btn:hover{transform:translateY(-3px);box-shadow:0 18px 50px -12px rgba(212,175,55,.65)}
-.email-note{margin-top:1.3rem;font-size:.82rem;color:var(--text-muted);letter-spacing:.04em}
+  box-shadow:0 10px 40px -12px rgba(37,211,102,.5);transition:.35s}
+.whatsapp-btn:hover{transform:translateY(-3px);box-shadow:0 18px 50px -12px rgba(37,211,102,.7)}
+.whatsapp-btn svg{flex-shrink:0}
+.whatsapp-note{margin-top:1.3rem;font-size:.82rem;color:var(--text-muted);letter-spacing:.04em}
 
 /* ============ PRODUCT DETAIL PAGE ============ */
 .product-detail{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;padding:2rem 0 4rem}
@@ -279,6 +282,7 @@ footer{border-top:1px solid var(--border-gold);padding:3.4rem 0 2rem;margin-top:
   .footer-grid{grid-template-columns:1fr}
   .hero-badge.top{right:0}
 }
+
 /* ============ DENSE CATALOG GRID (Lorenta style) ============ */
 .grid.grid-dense {
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -390,3 +394,103 @@ footer{border-top:1px solid var(--border-gold);padding:3.4rem 0 2rem;margin-top:
 /* ============ FOOTER LEGAL LINKS ============ */
 .footer-bottom a { color: var(--gold-300); }
 .footer-bottom a:hover { text-decoration: underline; }
+
+/* ============================================
+   WHATSAPP ADDITIONS — FLOATING BUTTON
+   ============================================ */
+.whatsapp-float{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  width:58px;
+  height:58px;
+  background:var(--wa);
+  color:#fff;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 8px 24px rgba(37,211,102,.45);
+  z-index:9999;
+  transition:transform .25s ease, box-shadow .25s ease;
+  animation:waPulse 2.5s infinite;
+}
+.whatsapp-float:hover{
+  transform:scale(1.08);
+  box-shadow:0 12px 32px rgba(37,211,102,.6);
+}
+@keyframes waPulse{
+  0%,100%{ box-shadow:0 8px 24px rgba(37,211,102,.45); }
+  50%{ box-shadow:0 8px 24px rgba(37,211,102,.45), 0 0 0 12px rgba(37,211,102,0); }
+}
+@media(max-width:720px){
+  .whatsapp-float{ width:52px; height:52px; bottom:18px; right:18px; }
+  .whatsapp-float svg{ width:24px; height:24px; }
+}
+/* ============ LOGO "By Aayushi" STYLING ============ */
+.logo-by{
+  font-size:.6em;
+  font-weight:400;
+  letter-spacing:.05em;
+  opacity:.75;
+  margin-left:.15rem;
+  font-family:var(--font-body);
+  text-transform:uppercase;
+}
+@media(max-width:980px){
+  .logo{ font-size:1.5rem; }
+  .logo-by{ font-size:.55em; }
+}
+@media(max-width:720px){
+  .logo{ font-size:1.35rem; }
+  .logo-by{ display:none; }  /* mobile pe sirf "Tavesha" — clean */
+}
+/* ============ LOGO — STACKED (Tavesha / By Aayushi) ============ */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+}
+.logo-text{
+  display:flex;
+  flex-direction:column;
+  line-height:1;
+}
+.logo-name{
+  font-family:var(--font-display);
+  font-size:1.85rem;
+  font-weight:700;
+  letter-spacing:.5px;
+  color:var(--gold-300);
+  line-height:1;
+}
+.logo-by{
+  font-family:var(--font-body);
+  font-size:.58rem;
+  font-weight:400;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold-200);
+  opacity:.75;
+  margin-top:.25rem;
+  padding-left:.1rem;
+  line-height:1;
+}
+
+/* Footer logo — slightly smaller name */
+.logo-footer .logo-name{
+  font-size:1.6rem;
+}
+.logo-footer .logo-by{
+  font-size:.55rem;
+}
+
+/* Responsive */
+@media(max-width:980px){
+  .logo-name{ font-size:1.6rem; }
+  .logo-by{ font-size:.52rem; letter-spacing:.18em; }
+}
+@media(max-width:720px){
+  .logo-name{ font-size:1.45rem; }
+  .logo-by{ font-size:.5rem; letter-spacing:.15em; }
+}
